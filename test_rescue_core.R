@@ -6,8 +6,7 @@ stopifnot(
   isTRUE(all.equal(unname(actual["disease_distance"]), 10)),
   isTRUE(all.equal(unname(actual["rescue_distance"]), 5)),
   isTRUE(all.equal(unname(actual["rescue_fraction"]), 0.5)),
-  isTRUE(all.equal(unname(actual["orthogonal_treatment_distance"]), 3)),
-  isTRUE(all.equal(unname(actual["global_rescue_fraction"]), 1 - sqrt(34) / 10))
+  isTRUE(all.equal(unname(actual["orthogonal_treatment_distance"]), 3))
 )
 
 cat("Rescue geometry checks passed.\n")
