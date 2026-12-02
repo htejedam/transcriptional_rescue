@@ -30,6 +30,33 @@ orthogonal_treatment_distance = norm(T + rescue_distance * D / norm(D))
 global_rescue_fraction = 1 - ||centroid(TAX2) - centroid(WT)|| / ||D||
 ```
 
+Let $\mu_s$ be the centroid of state $s$ in PCA space.
+
+The disease-associated vector is:
+
+$$
+D = \mu_{\mathrm{Vehicle}} - \mu_{\mathrm{WT}}
+$$
+
+The treatment vector is:
+
+$$
+T = \mu_{\mathrm{TAX2}} - \mu_{\mathrm{Vehicle}}
+$$
+
+The signed rescue distance is the projection of the treatment vector toward WT:
+
+$$
+d_{\mathrm{rescue}} = T \cdot \left(-\frac{D}{\lVert D\rVert}\right)
+$$
+
+The rescue fraction compares that distance with the full WT-to-Vehicle displacement:
+
+$$
+f_{\mathrm{rescue}} = \frac{d_{\mathrm{rescue}}}{\lVert D\rVert}
+$$
+
+
 Positive `rescue_fraction` means movement toward WT along the WT-to-vehicle axis. The off-axis distance records movement perpendicular to that axis. `global_rescue_fraction` compares full Euclidean distances to WT; the mesoderm script also plots it.
 
 ## Requirements
