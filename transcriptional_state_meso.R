@@ -1,6 +1,4 @@
 # Mesoderm rescue analysis from the manuscript.
-# The source dataset has four states; the original rescue analysis fit PCA
-# after selecting only WT, TAX2_vehicle, and TAX2.
 # Usage: Rscript scripts/transcriptional_state_meso.R input_seurat.rds output_dir
 
 args <- commandArgs(trailingOnly = TRUE)
