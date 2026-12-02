@@ -1,106 +1,74 @@
-# Transcriptional State Architecture
+# Transcriptional rescue analysis
 
-An R workflow for quantifying transcriptional differences between experimental states in single-cell RNA-seq data.
+Cleaned R scripts for the **rescue component** of the mesoderm and maxilla transcriptional-state analyses. Both scripts now select the same three states for cell balancing, feature selection, and PCA before calculating rescue. This repository does not present the full displacement, dispersion, null-model, or MDS workflows from the original working scripts.
 
-For each cell type, the workflow places cells from four states into a shared PCA space and calculates:
+The associated preprint is [*Spatial stromal injury programs uncouple bone formation and resorption in myeloproliferative neoplasms*](https://www.biorxiv.org/content/10.64898/2026.03.19.712939v1).
 
-- Disease-associated transcriptional displacement
-- Within-state transcriptional dispersion
-- Treatment movement back toward the reference state
-- Treatment effects orthogonal to the disease axis
-- Pairwise distances and four-state geometry
+## What the scripts do
 
-## Example states
+Each script requires a Seurat object with `integration_group` and `CellTypeNEW` metadata columns. For each cell type with all required states, it:
 
-The example uses:
+1. Samples an equal number of cells per state, up to 3,000 per state (`set.seed(123)`).
+2. Uses the RNA assay, joins Seurat v5 layers when applicable, normalizes expression, selects 2,000 variable features by `vst`, scales those features, and fits a 30-PC PCA.
+3. Calculates state centroids in that cell-type-specific PCA space.
+4. Calculates rescue metrics and writes the rescue-fraction and off-axis treatment plots.
 
-1. WT
-2. JAK2V617F
-3. Vehicle
-4. TAX2
+Both datasets contain four biological states, but the rescue analysis uses three: WT, `TAX2_vehicle`, and TAX2. The mesoderm script uses `WT`; the maxilla script uses `Maxilla_WT`. The mesoderm script requires at least 15 cells per state and the maxilla script at least 14. The fourth state is excluded before balancing, feature selection, and PCA in **both** scripts.
 
-State names can be changed when calling the analysis function.
+**Change from the original maxilla working script:** it included `Maxilla_JAK2V617F` when balancing cells and fitting PCA. Excluding that state can change the selected cells, variable genes, PCA coordinates, and rescue estimates. Rerun the revised maxilla script on the study object and compare its output with the submitted figure before using it as the manuscript analysis.
 
-## Method
+Maxilla cells labeled `Low Q` or `Low Q Cycling erythroid progenitors` are excluded, matching the original working script.
 
-Let $\mu_s$ be the centroid of state $s$ in PCA space.
+## Rescue definitions
 
-The disease-associated vector is:
+For state centroids in PC space, let:
 
-$$
-D = \mu_{\mathrm{Vehicle}} - \mu_{\mathrm{WT}}
-$$
+```text
+D = centroid(TAX2_vehicle) - centroid(WT)
+T = centroid(TAX2) - centroid(TAX2_vehicle)
 
-The treatment vector is:
-
-$$
-T = \mu_{\mathrm{TAX2}} - \mu_{\mathrm{Vehicle}}
-$$
-
-The signed rescue distance is the projection of the treatment vector toward WT:
-
-$$
-d_{\mathrm{rescue}} = T \cdot \left(-\frac{D}{\lVert D\rVert}\right)
-$$
-
-The rescue fraction compares that distance with the full WT-to-Vehicle displacement:
-
-$$
-f_{\mathrm{rescue}} = \frac{d_{\mathrm{rescue}}}{\lVert D\rVert}
-$$
-
-A positive rescue fraction indicates movement toward WT along the disease axis. It does not imply that the treated state is identical to WT, because treatment may also move cells in other directions.
-
-## Run the example
-
-The example uses synthetic data and requires R:
-
-```bash
-Rscript scripts/example_analysis.R
+rescue_distance = T · (-D / ||D||)
+rescue_fraction = rescue_distance / ||D||
+orthogonal_treatment_distance = norm(T + rescue_distance * D / norm(D))
+global_rescue_fraction = 1 - ||centroid(TAX2) - centroid(WT)|| / ||D||
 ```
 
-Results and PDF figures are written to `example_output/`.
+Positive `rescue_fraction` means movement toward WT along the WT-to-vehicle axis. The off-axis distance records movement perpendicular to that axis. `global_rescue_fraction` compares full Euclidean distances to WT; the mesoderm script also plots it.
 
-## Use your own data
+## Requirements
 
-Supply a numeric gene-by-cell expression matrix and a metadata table whose row names match the cell IDs:
+- R 4.1 or later
+- Seurat 5 (including SeuratObject); the mesoderm script uses `Assay5`
+- ggplot2
+- ggrepel is optional for non-overlapping labels on the off-axis plot
+
+No study data or Seurat object is included.
+
+## Run
+
+Run from the repository root, passing your own `.rds` Seurat object and an output directory:
+
+```sh
+Rscript scripts/transcriptional_state_meso.R path/to/meso_analysis.rds results/meso
+Rscript scripts/transcriptional_state_maxilla.R path/to/maxilla_merged.rds results/maxilla_3state
+```
+
+Alternatively, if `maxilla_merged` is already loaded in RStudio, set the working directory to the repository root and run:
 
 ```r
-source("R/state_architecture.R")
-
-results <- calculate_state_architecture(
-  expression = my_expression_matrix,
-  metadata = my_metadata,
-  state_col = "State",
-  celltype_col = "CellType",
-  reference_state = "WT",
-  intermediate_state = "JAK2V617F",
-  disease_state = "Vehicle",
-  treatment_state = "TAX2"
-)
-
-results$metrics
-results$dispersion
-results$pairwise_distances
-results$mds
+source("scripts/transcriptional_state_maxilla.R")
 ```
 
-An optional Seurat adapter is provided in `R/seurat_adapter.R`.
+That writes to `results/maxilla_3state/`.
 
-## Repository contents
+Each script writes `rescue_metrics.csv`, `sampled_cells.csv`, and PDF and PNG versions of `rescue_fraction` and `rescue_offaxis` to its output directory. The mesoderm script also writes `global_rescue` plots, as in the original working script. The CSV of sampled cell IDs records the random balancing step. Input objects must have the state labels listed above in `integration_group`.
 
-- `R/state_architecture.R` — analysis functions
-- `R/plotting_functions.R` — plots
-- `R/seurat_adapter.R` — optional Seurat data extraction
-- `scripts/example_analysis.R` — runnable synthetic example
+## Scope and reproducibility
 
-## Scope
+These are cleaned, shared-code versions of the manuscript's rescue calculations. The state labels, cell-count thresholds, feature count, PC count, and seed follow the supplied working scripts. The revised maxilla workflow intentionally fits PCA on three states instead of the four used in the original working script. The original scripts also calculated displacement, dispersion, and state architecture; those sections are omitted here to match the rescue plots being reported.
 
-This repository is a starter implementation of the method. The included data are synthetic. Before using it for a study, confirm that the preprocessing, features, PCA settings, sampling, and statistical approach match the original analysis. Cell-level permutation results should not be treated as donor-level significance tests.
+The numerical output cannot be verified against the manuscript without the study's Seurat objects and package versions. The small test in `tests/test_rescue_core.R` checks the rescue geometry independently of Seurat. Before claiming that these scripts reproduce the manuscript figures exactly, rerun them on the study objects and compare the resulting metrics and plots with the submitted figures.
 
+## License
 
-## Related publication
-
-The disease-axis rescue analysis and associated rescue plots were used in the bioRxiv preprint [*Spatial stromal injury programs uncouple bone formation and resorption in myeloproliferative neoplasms*](https://www.biorxiv.org/content/10.64898/2026.03.19.712939v1).
-
-The synthetic data provided is not part from the preprint, and therefore, this repository does not reproduce the full published analysis.
+No license is included. Add one if you want to grant others permission to reuse the code.
