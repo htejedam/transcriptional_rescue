@@ -119,7 +119,7 @@ plot_rescue_offaxis <- function(metrics) {
 
 
 save_rescue_outputs <- function(result, output_dir, disease_label,
-                                include_global = FALSE) {
+                                ) {
   dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
   utils::write.csv(result$metrics, file.path(output_dir, "rescue_metrics.csv"),
                    row.names = FALSE)
