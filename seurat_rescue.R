@@ -117,19 +117,6 @@ plot_rescue_offaxis <- function(metrics) {
   }
 }
 
-plot_global_rescue <- function(metrics) {
-  if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Install ggplot2 first")
-  z <- metrics[is.finite(metrics$global_rescue_fraction), , drop = FALSE]
-  if (!nrow(z)) stop("No finite global rescue fractions to plot")
-  z$CellType <- stats::reorder(z$CellType, z$global_rescue_fraction)
-  ggplot2::ggplot(z, ggplot2::aes(x = global_rescue_fraction, y = CellType)) +
-    ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
-    ggplot2::geom_vline(xintercept = 1, linetype = "dotted") +
-    ggplot2::geom_point(size = 3, color = "#239D8F") +
-    ggplot2::labs(x = "Global rescue: 1 - (TAX2-to-WT / vehicle-to-WT)",
-                  y = NULL) +
-    ggplot2::theme_classic()
-}
 
 save_rescue_outputs <- function(result, output_dir, disease_label,
                                 include_global = FALSE) {
@@ -149,13 +136,7 @@ save_rescue_outputs <- function(result, output_dir, disease_label,
   ggplot2::ggsave(file.path(output_dir, "rescue_offaxis.png"), p_offaxis,
                   width = 8, height = 5, dpi = 180)
   plots <- list(rescue_fraction = p_fraction, rescue_offaxis = p_offaxis)
-  if (include_global) {
-    p_global <- plot_global_rescue(result$metrics)
-    ggplot2::ggsave(file.path(output_dir, "global_rescue.pdf"), p_global,
-                    width = 8, height = 5)
-    ggplot2::ggsave(file.path(output_dir, "global_rescue.png"), p_global,
-                    width = 8, height = 5, dpi = 180)
-    plots$global_rescue <- p_global
+  
   }
   invisible(plots)
 }
