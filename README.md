@@ -97,3 +97,10 @@ An optional Seurat adapter is provided in `R/seurat_adapter.R`.
 ## Scope
 
 This repository is a starter implementation of the method. The included data are synthetic. Before using it for a study, confirm that the preprocessing, features, PCA settings, sampling, and statistical approach match the original analysis. Cell-level permutation results should not be treated as donor-level significance tests.
+
+
+## Related publication
+
+The disease-axis rescue analysis and associated rescue plots were used in the bioRxiv preprint [*Spatial stromal injury programs uncouple bone formation and resorption in myeloproliferative neoplasms*](https://www.biorxiv.org/content/10.64898/2026.03.19.712939v1).
+
+The synthetic data provided is not part from the preprint, and therefore, this repository does not reproduce the full published analysis.
