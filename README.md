@@ -1,12 +1,12 @@
 # Transcriptional rescue analysis
 
-Cleaned R scripts for the **rescue component** of the mesoderm and maxilla transcriptional-state analyses. Both scripts now select the same three states for cell balancing, feature selection, and PCA before calculating rescue. This repository does not present the full displacement, dispersion, null-model, or MDS workflows from the original working scripts.
+Scripts for the **rescue component** of the mesoderm and maxilla transcriptional-state analyses. Both scripts use three conditions (WT, disease and treatment) for cell balancing, feature selection, and PCA before calculating rescue. 
 
 The associated preprint is [*Spatial stromal injury programs uncouple bone formation and resorption in myeloproliferative neoplasms*](https://www.biorxiv.org/content/10.64898/2026.03.19.712939v1).
 
 ## What the scripts do
 
-Each script requires a Seurat object with `integration_group` and `CellTypeNEW` metadata columns. For each cell type with all required states, it:
+Each script requires a Seurat object with the conditions (`integration_group`) and cell annotation (`CellTypeNEW`) metadata columns. For each cell type with all required conditions, it:
 
 1. Samples an equal number of cells per state, up to 3,000 per state (`set.seed(123)`).
 2. Uses the RNA assay, joins Seurat v5 layers when applicable, normalizes expression, selects 2,000 variable features by `vst`, scales those features, and fits a 30-PC PCA.
