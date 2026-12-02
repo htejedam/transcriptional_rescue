@@ -26,6 +26,6 @@ result <- run_rescue_by_celltype(
   min_cells = 15L, max_cells_per_state = 3000L,
   nfeatures = 2000L, n_pcs = 30L, seed = 123L
 )
-save_rescue_outputs(result, args[2L], disease_label = "TAX2_vehicle",
-                    include_global = TRUE)
+save_rescue_outputs(result, args[2L], disease_label = "TAX2_vehicle")
+
 print(result$metrics)
