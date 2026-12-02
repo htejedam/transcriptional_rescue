@@ -34,7 +34,6 @@ rescue_from_centroids <- function(centroids, reference_state, disease_state,
     fraction_treatment_on_disease_axis = if (treatment_distance > 0)
       abs(rescue_distance) / treatment_distance else NA_real_,
     treatment_to_reference_distance = treatment_to_reference,
-    residual_disease_fraction = treatment_to_reference / disease_distance,
-    global_rescue_fraction = 1 - treatment_to_reference / disease_distance
+    residual_disease_fraction = treatment_to_reference / disease_distance
   )
 }
