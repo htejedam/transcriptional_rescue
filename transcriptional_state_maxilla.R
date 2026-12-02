@@ -1,20 +1,16 @@
 # Maxilla rescue analysis using three states for balancing and PCA.
-# This is a revised analysis: the original manuscript script fit PCA with four
-# states. Rerun and compare the rescue output with the submitted figure.
-# From the repository root, either run:
-#   Rscript scripts/transcriptional_state_maxilla.R input_seurat.rds output_dir
-# or load maxilla_merged in RStudio and source this file from the repository root.
+# load maxilla_analysis
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) == 2L) {
   maxilla_analysis <- readRDS(args[1L])
   output_dir <- args[2L]
 } else if (length(args) == 0L &&
-           exists("maxilla_merged", envir = .GlobalEnv, inherits = FALSE)) {
-  maxilla_analysis <- get("maxilla_merged", envir = .GlobalEnv)
+           exists("maxilla_analysis", envir = .GlobalEnv, inherits = FALSE)) {
+  maxilla_analysis <- get("maxilla_analysis", envir = .GlobalEnv)
   output_dir <- "results/maxilla_3state"
 } else {
-  stop("Provide input_seurat.rds and output_dir, or load maxilla_merged and source from the repository root")
+  stop("Provide input_seurat.rds and output_dir, or load maxilla_analysis and source from the repository root")
 }
 source("R/rescue_core.R")
 source("R/seurat_rescue.R")
