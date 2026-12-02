@@ -13,7 +13,7 @@ Each script requires a Seurat object with the conditions (`integration_group`) a
 3. Calculates state centroids in that cell-type-specific PCA space.
 4. Calculates rescue metrics and writes the rescue-fraction and off-axis treatment plots.
 
-The rescue analysis uses three conditions: WT, Jak2vf, and TAX2. 
+The rescue analysis uses three conditions: WT, Jak2vf (Vehicle), and TAX2. 
 
 
 ## Rescue definitions
