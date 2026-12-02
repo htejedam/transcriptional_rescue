@@ -27,7 +27,6 @@ T = centroid(TAX2) - centroid(TAX2_vehicle)
 rescue_distance = T · (-D / ||D||)
 rescue_fraction = rescue_distance / ||D||
 orthogonal_treatment_distance = norm(T + rescue_distance * D / norm(D))
-global_rescue_fraction = 1 - ||centroid(TAX2) - centroid(WT)|| / ||D||
 ```
 
 Let $\mu_s$ be the centroid of state $s$ in PCA space.
