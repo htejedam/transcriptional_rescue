@@ -58,7 +58,7 @@ $$
 
 Positive `rescue_fraction` means movement toward WT along the WT-to-vehicle axis. The off-axis distance records movement perpendicular to that axis. `global_rescue_fraction` compares full Euclidean distances to WT; the mesoderm script also plots it.
 
-## Maxilla transcriptional rescue
+## Maxilla transcriptional rescue (maxilla).
 
 ![Maxilla rescue fraction by cell type](figures/rescue_fraction.png)
 
