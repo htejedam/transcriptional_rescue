@@ -28,6 +28,7 @@ rescue_distance = T · (-D / ||D||)
 rescue_fraction = rescue_distance / ||D||
 orthogonal_treatment_distance = norm(T + rescue_distance * D / norm(D))
 ```
+![Transcriptional rescue vector schematic](figures/transcriptional_rescue_vectors2.png)
 
 Let $\mu_s$ be the centroid of state $s$ in PCA space.
 
