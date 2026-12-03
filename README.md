@@ -60,7 +60,7 @@ Positive `rescue_fraction` means movement toward WT along the WT-to-vehicle axis
 
 ## Maxilla transcriptional rescue
 
-![Maxilla rescue fraction by cell type](figures/maxilla_rescue_fraction.png)
+![Maxilla rescue fraction by cell type](figures/rescue_fraction.png)
 
 
 ## Requirements
