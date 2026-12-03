@@ -85,7 +85,7 @@ Each script writes `rescue_metrics.csv`, `sampled_cells.csv`, and PDF and PNG ve
 
 ## Scope and reproducibility
 
-These are cleaned, shared-code versions of the manuscript's rescue calculations.
+These are the shared-code versions of the manuscript's rescue calculations.
 
 The small test in `tests/test_rescue_core.R` checks the rescue geometry independently of Seurat. 
 ## License
